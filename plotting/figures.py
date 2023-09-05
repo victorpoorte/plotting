@@ -1,10 +1,7 @@
-
 from abc import abstractmethod
 from dataclasses import dataclass
 
 import matplotlib.pyplot as plt
-
-import plotting.plot_style
 
 
 @dataclass
@@ -12,11 +9,10 @@ class Line:
     x_data: list[float]
     y_data: list[float]
     label: str
-    marker: None = ""   # Set to None to create with marker
+    marker: None = ""  # Set to None to create with marker
 
 
 class GeneralFigure:
-
     def __post_init__(self):
         self.create_figure_and_axis()
         self.plot_data()
@@ -37,7 +33,7 @@ class GeneralFigure:
     def format_ticks(self):
         ...
 
-    @abstractmethod    
+    @abstractmethod
     def format_labels(self):
         ...
 
@@ -66,10 +62,7 @@ class SingleFigure(GeneralFigure):
     def plot_data(self):
         self.plots = [
             self.ax1.plot(
-                line.x_data, 
-                line.y_data,
-                label=line.label,
-                marker=line.marker
+                line.x_data, line.y_data, label=line.label, marker=line.marker
             )[0]
             for line in self.data
         ]
@@ -80,8 +73,8 @@ class SingleFigure(GeneralFigure):
             self.ax1.set_xlim((self.x_ticks[0], self.x_ticks[-1]))
             self.ax1.set_xticks(self.x_ticks)
         if self.y_ticks is not None:
-                self.ax1.set_ylim((self.y_ticks[0], self.y_ticks[-1]))
-                self.ax1.set_yticks(self.y_ticks)
+            self.ax1.set_ylim((self.y_ticks[0], self.y_ticks[-1]))
+            self.ax1.set_yticks(self.y_ticks)
         self.ax1.grid()
 
     def format_labels(self):
@@ -112,10 +105,7 @@ class TwinXFigure(GeneralFigure):
     def plot_data(self):
         self.plots = [
             ax.plot(
-                line.x_data,
-                line.y_data,
-                label=line.label,
-                marker=line.marker
+                line.x_data, line.y_data, label=line.label, marker=line.marker
             )[0]
             for ax, ax_data in zip(self.ax, self.data)
             for line in ax_data
