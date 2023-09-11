@@ -195,6 +195,10 @@ def define_number_order(number: float) -> int:
     pass
 
 
+def reset_property_cycler():
+    plt.gca().set_prop_cycle(None)
+
+
 def main():
     pass
 
