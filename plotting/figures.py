@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 import matplotlib.pyplot as plt
 
+from plot_style import reset_property_cycler
+
 
 @dataclass
 class Line:
@@ -10,6 +12,7 @@ class Line:
     y_data: list[float]
     label: str
     marker: None = ""  # Set to None to create with marker
+    linestyle: None = None  # Set to "" to remove line
 
 
 class GeneralFigure:
@@ -62,11 +65,58 @@ class SingleFigure(GeneralFigure):
     def plot_data(self):
         self.plots = [
             self.ax1.plot(
-                line.x_data, line.y_data, label=line.label, marker=line.marker
+                line.x_data,
+                line.y_data,
+                label=line.label,
+                marker=line.marker,
+                linestyle=line.linestyle,
             )[0]
             for line in self.data
         ]
         return self.plots
+
+    def add_data(self, data: list[Line], reset_cycler: bool = True):
+        """Method to add aditional data lines to the existing plot. This is
+        mostly used to compare multiple data sources, where one data source is
+        represented with the lines, whereas the other is preseneted with the
+        markers. For this the option to reset the property cycler is used to
+        have a clear comparison.
+
+        Args:
+            data (list[Line]): List of data lines
+            reset_cycler (bool): Boolean which indicicates whether the
+            property cycler is to be reset. Defaults to true.
+        """
+        if reset_cycler:
+            reset_property_cycler()
+        for line in data:
+            self.plots.append(
+                self.ax1.plot(
+                    line.x_data,
+                    line.y_data,
+                    label=line.label,
+                    marker=line.marker,
+                    linestyle=line.linestyle,
+                )[0]
+            )
+
+    def create_legend(self, lables: list[str]):
+        """Method to create a legend of markers and lines for the given labels.
+
+        This is mosltu used when data is compared, where on e data line is
+        represented by the lines, while the other data source is presented with
+        the markers. This way the legend can combine both data lines.
+
+        Args:
+            lables (list[str]): List with names for the labels.
+        """
+        reset_property_cycler()
+        plots = [
+            self.ax1.plot(list(), list(), marker=None, label=label)[0]
+            for label in lables
+        ]
+        labs = [l.get_label() for l in plots]
+        self.ax1.legend(plots, labs)
 
     def format_ticks(self):
         if self.x_ticks is not None:
