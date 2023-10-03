@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 import matplotlib.pyplot as plt
 
-from plot_style import reset_property_cycler
+from .plot_style import reset_property_cycler
 
 
 @dataclass
@@ -154,9 +154,7 @@ class TwinXFigure(GeneralFigure):
 
     def plot_data(self):
         self.plots = [
-            ax.plot(
-                line.x_data, line.y_data, label=line.label, marker=line.marker
-            )[0]
+            ax.plot(line.x_data, line.y_data, label=line.label, marker=line.marker)[0]
             for ax, ax_data in zip(self.ax, self.data)
             for line in ax_data
         ]
