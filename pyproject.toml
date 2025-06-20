@@ -1,5 +1,5 @@
 [project]
-name = "plotting-utils"
+name = "my-plotting"
 version = "0.1.0"
 description = "Reusable matplotlib-based plotting tools for research"
 authors = [{ name = "Victor Kees Poorte" }]
