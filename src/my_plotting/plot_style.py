@@ -19,7 +19,14 @@ FIGURE_WIDTH = 10.0  # [cm]
 FIGURE_HEIGHT = 8.8  # [cm]
 
 
+# SCALE = 0.9
+# FIGURE_HEIGHT *= SCALE
+# FIGURE_WIDTH *= SCALE
+
+
 CM2INCH = 0.393701
+
+plt.rcParams["figure.figsize"] = (FIGURE_WIDTH * CM2INCH, FIGURE_HEIGHT * CM2INCH)
 
 
 class MyCycler(object):
@@ -47,8 +54,8 @@ plt.rcParams.update({"font.size": FONT_SIZE})
 # plt.rcParams["figure.figsize"] = (
 #     FIGURE_WIDTH * CM2INCH, FIGURE_HEIGHT * CM2INCH
 # )
-plt.rc("axes", prop_cycle=MyCycler().get_cycler())
-
+# plt.rc("axes", prop_cycle=MyCycler().get_cycler())
+plt.rcParams["axes.prop_cycle"] = MyCycler().get_cycler()
 
 @dataclass
 class MyFigure:
