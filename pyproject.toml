@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Reusable matplotlib-based plotting tools for research"
 authors = [{ name = "Victor Kees Poorte" }]
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.9"
 
 dependencies = [
